@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -27,6 +28,7 @@ def register(data: RegisterRequest, db: Session = Depends(get_db)):
 
     user = User(
         email=email,
+        full_name=data.full_name.strip(),
         password_hash=hash_password(data.password),
         role=data.role,
         status="pending" if data.role == "doctor" else "active",
