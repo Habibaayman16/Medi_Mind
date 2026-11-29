@@ -3,7 +3,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import pool
 
-from app.database import Base, engine
+from app.db.session import Base, engine
 from app import models  # noqa: F401  (لازم يتعمله import عشان Alembic يشوف الجداول)
 
 config = context.config
