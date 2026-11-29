@@ -3,7 +3,7 @@ from sqlalchemy import select
 from app.core.config import settings
 from app.db.session import SessionLocal
 from app.models import User
-from app.security import hash_password
+from app.core.security import hash_password
 
 
 def main() -> None:
